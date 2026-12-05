@@ -5,7 +5,7 @@
 import { createCanvas, fillRect, circle } from "./src/canvas.ts";
 import { writePng } from "./src/png.ts";
 import { drawText, textWidth } from "./src/text.ts";
-import { statSync } from "node:fs";
+import { statSync, mkdirSync } from "node:fs";
 import {
   sceneSarov,
   sceneGaza,
@@ -176,6 +176,7 @@ function build(): void {
   // write output
   const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
   const outPath = `${outDir.replace(/\/$/, "")}/entry.png`;
+  mkdirSync(outDir, { recursive: true });
   writePng(outPath, W, H, canvas.pixels);
   const size = statSync(outPath).size;
   console.log(`entry.png written: ${size} bytes (${W}x${H})`);
